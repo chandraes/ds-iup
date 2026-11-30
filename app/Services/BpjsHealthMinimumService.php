@@ -41,6 +41,12 @@ class BpjsHealthMinimumService
 
     public function base(int $fixedIncome, int $year): int
     {
-        return min(12000000, max($fixedIncome, (int) ($this->setting($year)?->minimum_wage ?? 0)));
+        return min(12000000, $this->minimumBase($fixedIncome, $year));
+    }
+
+    /** BPJS TK uses the same UMK floor but has no ceiling. */
+    public function minimumBase(int $fixedIncome, int $year): int
+    {
+        return max($fixedIncome, (int) ($this->setting($year)?->minimum_wage ?? 0));
     }
 }

@@ -534,7 +534,8 @@ class KasbonTest extends TestCase
         $detail = RekapGajiDetail::sole();
         $this->assertEquals(180000, $detail->bpjs_k);
         $this->assertEquals(45000, $detail->potongan_bpjs_kesehatan);
-        $this->assertEquals(60000, $detail->potongan_bpjs_tk);
+        $this->assertEquals(220050, $detail->bpjs_tk);
+        $this->assertEquals(90000, $detail->potongan_bpjs_tk);
         DB::table('bpjs_health_minimums')->where('year', 2026)->update(['minimum_wage' => 5000000]);
         $this->assertEquals(45000, $detail->fresh()->potongan_bpjs_kesehatan);
     }
