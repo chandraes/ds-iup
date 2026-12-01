@@ -8,7 +8,7 @@
 @php
 $sections = [
 'identity'=>['Biodata',['nama'=>'Nama lengkap','nickname'=>'Nama panggilan','jabatan_id'=>'Jabatan','status'=>'Status pegawai','mulai_bekerja'=>'Tanggal mulai bekerja']],
-'salary'=>['Gaji & tunjangan',['gaji_pokok'=>'Gaji pokok','tunjangan_jabatan'=>'Tunjangan jabatan','tunjangan_keluarga'=>'Tunjangan keluarga','apa_bpjs_tk'=>'Ikut BPJS Ketenagakerjaan','apa_bpjs_kes'=>'Ikut BPJS Kesehatan']],
+'salary'=>['Gaji & tunjangan',['gaji_pokok'=>'Gaji pokok','tunjangan_jabatan'=>'Tunjangan jabatan','tunjangan_keluarga'=>'Tunjangan BPJS','apa_bpjs_tk'=>'Ikut BPJS Ketenagakerjaan','apa_bpjs_kes'=>'Ikut BPJS Kesehatan']],
 'personal'=>['Identitas & kontak',['nik'=>'NIK','npwp'=>'NPWP','bpjs_tk'=>'Nomor BPJS Ketenagakerjaan','bpjs_kesehatan'=>'Nomor BPJS Kesehatan','tempat_lahir'=>'Tempat lahir','tanggal_lahir'=>'Tanggal lahir','alamat'=>'Alamat','no_hp'=>'Nomor HP']],
 'bank'=>['Rekening bank',['bank'=>'Nama bank','no_rek'=>'Nomor rekening','nama_rek'=>'Nama pemilik rekening']]];
 @endphp
