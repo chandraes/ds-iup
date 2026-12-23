@@ -37,7 +37,8 @@ class StarSender
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 15,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
@@ -54,11 +55,8 @@ class StarSender
 
         $result = json_decode($response, true);
 
-        if ($result['success'] == true) {
-            return true;
-        } else {
-            return false;
-        }
+        // Jawaban bisa kosong/bukan JSON; pemanggil sudah menyimpan transaksi, jadi jangan sampai error.
+        return ($result['success'] ?? false) == true;
 
     }
 
@@ -75,7 +73,8 @@ class StarSender
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 15,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
@@ -90,11 +89,7 @@ class StarSender
 
         $result = json_decode($response, true);
 
-        if ($result['status'] == true) {
-            return true;
-        } else {
-            return false;
-        }
+        return ($result['status'] ?? false) == true;
 
     }
 
@@ -109,7 +104,8 @@ class StarSender
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 15,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
@@ -149,7 +145,8 @@ class StarSender
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 60,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
@@ -172,11 +169,7 @@ class StarSender
                 return false;
             }
         } else {
-            if ($result['success'] == true) {
-                return true;
-            } else {
-                return false;
-            }
+            return ($result['success'] ?? false) == true;
 
         }
     }
