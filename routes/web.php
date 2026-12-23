@@ -368,6 +368,8 @@ Route::group(['middleware' => ['auth']], function() {
                 Route::get('/', [App\Http\Controllers\RekapController::class, 'invoice_penjualan'])->name('rekap.invoice-penjualan');
                 Route::get('/pdf', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_download'])->name('rekap.invoice-penjualan.pdf');
                 Route::get('/{invoice}/detail', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail'])->name('rekap.invoice-penjualan.detail');
+                // Alamat lama, tanpa nama supaya tidak bentrok saat route:cache.
+                Route::get('/detail/{invoice}', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail']);
                 Route::get('/{invoice}/detail/download', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail_download'])->name('rekap.invoice-penjualan.detail.download');
             });
 
@@ -388,11 +390,6 @@ Route::group(['middleware' => ['auth']], function() {
             Route::prefix('inventaris')->group(function(){
                 Route::get('/', [App\Http\Controllers\RekapController::class, 'inventaris'])->name('rekap.inventaris');
                 Route::get('/{jenis}', [App\Http\Controllers\RekapController::class, 'inventaris_detail'])->name('rekap.inventaris.detail');
-            });
-
-            Route::prefix('invoice-penjualan')->group(function(){
-                Route::get('/', [App\Http\Controllers\RekapController::class, 'invoice_penjualan'])->name('rekap.invoice-penjualan');
-                Route::get('/detail/{invoice}', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail'])->name('rekap.invoice-penjualan.detail');
             });
 
             Route::prefix('invoice-pembelian')->group(function(){
