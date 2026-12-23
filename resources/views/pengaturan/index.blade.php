@@ -15,7 +15,7 @@
         <div class="col-md-3 text-center mt-5">
             <a href="{{route('pengaturan.wa')}}" class="text-decoration-none">
                 <img src="{{asset('images/wa.svg')}}" alt="" width="70">
-                <h5 class="mt-3">GROUP WHATSAPP</h5>
+                <h5 class="mt-3">GRUP NOTIFIKASI</h5>
             </a>
         </div>
         <div class="col-md-3 text-center mt-5">
@@ -80,9 +80,9 @@
         </a>
     </div>
     <div class="col-md-3 text-center mt-5">
-        <a href="{{route('histori-pesan')}}" class="text-decoration-none">
+        <a href="{{route('pengaturan.histori-pesan')}}" class="text-decoration-none">
             <img src="{{asset('images/histori.svg')}}" alt="" width="70">
-            <h5 class="mt-3">HISTORI PESAN WHATSAPP</h5>
+            <h5 class="mt-3">HISTORI NOTIFIKASI</h5>
         </a>
     </div>
     <div class="col-md-3 text-center mt-5">

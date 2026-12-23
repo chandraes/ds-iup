@@ -116,11 +116,7 @@ class InventarisRekap extends Model
                         "Rp. ".number_format($inv_tot, 0, ',', '.')."\n\n".
                         "Terima kasih 🙏🙏🙏\n";
 
-                // Retrieve the group name once, as it's the same for both conditions
-                $group = GroupWa::where('untuk', 'kas-besar-ppn')->first()->nama_group;
-
-                // Send the message
-                $kas->sendWa($group, $pesan);
+                GroupWa::notify('kas-besar-ppn', $pesan);
 
             }
 
@@ -130,7 +126,6 @@ class InventarisRekap extends Model
                 'status' => 'success',
                 'message' => 'Berhasil membuat Aksi Inventaris!!'
             ];
-
 
         } catch (\Throwable $th) {
             //throw $th;

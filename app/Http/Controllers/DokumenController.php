@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Dokumen\DokumenData;
 use App\Models\Dokumen\MutasiRekening;
-use App\Services\StarSender;
+use Ds\Notification\Services\StarSender;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
@@ -18,15 +18,7 @@ class DokumenController extends Controller
 
     private function sendingWa($tujuan, $pesan, $file)
     {
-
-        ini_set('post_max_size', '15M');
-        ini_set('upload_max_filesize', '15M');
-
-        $service = new StarSender($tujuan, $pesan, $file);
-
-        $res = $service->sendWaLama();
-
-        return $res;
+        return (new StarSender($tujuan, $pesan, $file))->sendMedia();
     }
 
     public function mutasi_rekening(Request $request)
@@ -130,14 +122,7 @@ class DokumenController extends Controller
         // baseurl + file
         $file = url($mutasi->file);
 
-        ini_set('post_max_size', '15M');
-        ini_set('upload_max_filesize', '15M');
-        // dd($file, $data);
-        $service = new StarSender($data['tujuan'], $data['pesan'], $file);
-
-        $res = $service->sendWaLama();
-
-        if ($res == 'true') {
+        if ($this->sendingWa($data['tujuan'], $data['pesan'], $file)) {
             return redirect()->back()->with('success', 'Dokumen berhasil dikirim');
         } else {
             return redirect()->back()->with('error', 'Dokumen gagal dikirim ');

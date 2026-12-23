@@ -6,10 +6,8 @@ use App\Models\db\InventarisJenis;
 use App\Models\db\InventarisRekap;
 use App\Models\GroupWa;
 use App\Models\KasBesar;
-use App\Models\PesanWa;
 use App\Models\PpnMasukan;
 use App\Models\Rekening;
-use App\Services\StarSender;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -211,11 +209,7 @@ class InventarisInvoice extends Model
                      "Rp. ".number_format($inv_tot, 0, ',', '.')."\n\n".
                      "Terima kasih 🙏🙏🙏\n";
 
-            // Retrieve the group name once, as it's the same for both conditions
-            $group = GroupWa::where('untuk', 'kas-besar-ppn')->first()->nama_group;
-
-            // Send the message
-            $this->sendWa($group, $pesan);
+            GroupWa::notify('kas-besar-ppn', $pesan);
 
             $res = [
                 'status' => 'success',
@@ -294,11 +288,7 @@ class InventarisInvoice extends Model
                      "Rp. ".number_format($store->modal_investor_terakhir, 0, ',', '.')."\n\n".
                      "Terima kasih 🙏🙏🙏\n";
 
-            // Retrieve the group name once, as it's the same for both conditions
-            $group = GroupWa::where('untuk', 'kas-besar-ppn')->first()->nama_group;
-
-            // Send the message
-            $this->sendWa($group, $pesan);
+            GroupWa::notify('kas-besar-ppn', $pesan);
 
             return [
                 'status' => 'success',
@@ -329,20 +319,6 @@ class InventarisInvoice extends Model
         ]);
 
         return true;
-    }
-
-    private function sendWa($tujuan, $pesan)
-    {
-        $send = new StarSender($tujuan, $pesan);
-        $res = $send->sendGroup();
-
-        $status = ($res == 'true') ? 1 : 0;
-
-        PesanWa::create([
-            'pesan' => $pesan,
-            'tujuan' => $tujuan,
-            'status' => $status,
-        ]);
     }
 
     public function void($id)
@@ -411,11 +387,7 @@ class InventarisInvoice extends Model
 
             // check if there is $pesan
             if (isset($pesan)) {
-                // Retrieve the group name once, as it's the same for both conditions
-                $group = GroupWa::where('untuk', 'kas-besar-ppn')->first()->nama_group;
-
-                // Send the message
-                $kas->sendWa($group, $pesan);
+                GroupWa::notify('kas-besar-ppn', $pesan);
             }
 
             return [

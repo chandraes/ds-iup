@@ -150,9 +150,7 @@ Route::group(['middleware' => ['auth']], function() {
             Route::post('/holding', [App\Http\Controllers\PengaturanController::class, 'holding_store'])->name('pengaturan.holding.store');
 
             Route::get('/', [App\Http\Controllers\PengaturanController::class, 'index_view'])->name('pengaturan');
-            Route::get('/wa', [App\Http\Controllers\WaController::class, 'index'])->name('pengaturan.wa');
-            Route::get('/wa/get-wa-group', [App\Http\Controllers\WaController::class, 'get_group_wa'])->name('pengaturan.wa.get-group-wa');
-            Route::patch('/wa/{group_wa}/update', [App\Http\Controllers\WaController::class, 'update'])->name('pengaturan.wa.update');
+            // Grup notifikasi (pengaturan.wa*) dan histori pesan (pengaturan.histori*) disediakan package chandraes/ds-notification.
 
             Route::get('/akun', [App\Http\Controllers\PengaturanController::class, 'index'])->name('pengaturan.akun');
             Route::post('/akun/store', [App\Http\Controllers\PengaturanController::class, 'store'])->name('pengaturan.akun.store');
@@ -167,10 +165,6 @@ Route::group(['middleware' => ['auth']], function() {
                 Route::patch('/update/{batasan}', [App\Http\Controllers\PengaturanController::class, 'batasan_update'])->name('pengaturan.batasan.update');
             });
         });
-
-        Route::get('/histori-pesan', [App\Http\Controllers\HistoriController::class, 'index'])->name('histori-pesan');
-        Route::post('/histori-pesan/resend/{pesanWa}', [App\Http\Controllers\HistoriController::class, 'resend'])->name('histori.resend');
-        Route::delete('/histori-pesan/delete-sended', [App\Http\Controllers\HistoriController::class, 'delete_sended'])->name('histori.delete-sended');
         // END ROUTE PENGATURAN
     });
 
@@ -368,6 +362,8 @@ Route::group(['middleware' => ['auth']], function() {
                 Route::get('/', [App\Http\Controllers\RekapController::class, 'invoice_penjualan'])->name('rekap.invoice-penjualan');
                 Route::get('/pdf', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_download'])->name('rekap.invoice-penjualan.pdf');
                 Route::get('/{invoice}/detail', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail'])->name('rekap.invoice-penjualan.detail');
+                // Alamat lama, tanpa nama supaya tidak bentrok saat route:cache.
+                Route::get('/detail/{invoice}', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail']);
                 Route::get('/{invoice}/detail/download', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail_download'])->name('rekap.invoice-penjualan.detail.download');
             });
 
@@ -388,11 +384,6 @@ Route::group(['middleware' => ['auth']], function() {
             Route::prefix('inventaris')->group(function(){
                 Route::get('/', [App\Http\Controllers\RekapController::class, 'inventaris'])->name('rekap.inventaris');
                 Route::get('/{jenis}', [App\Http\Controllers\RekapController::class, 'inventaris_detail'])->name('rekap.inventaris.detail');
-            });
-
-            Route::prefix('invoice-penjualan')->group(function(){
-                Route::get('/', [App\Http\Controllers\RekapController::class, 'invoice_penjualan'])->name('rekap.invoice-penjualan');
-                Route::get('/detail/{invoice}', [App\Http\Controllers\RekapController::class, 'invoice_penjualan_detail'])->name('rekap.invoice-penjualan.detail');
             });
 
             Route::prefix('invoice-pembelian')->group(function(){
@@ -550,8 +541,6 @@ Route::group(['middleware' => ['auth']], function() {
                 Route::post('/bayar/{invoice}', [App\Http\Controllers\InvoiceController::class, 'invoice_konsumen_bayar'])->name('billing.invoice-konsumen.bayar');
 
                 Route::post('/void/{invoice}', [App\Http\Controllers\InvoiceController::class, 'invoice_konsumen_void'])->name('billing.invoice-konsumen.void');
-
-                Route::get('/invoice/{invoice}', [App\Http\Controllers\FormJualController::class, 'invoice_image'])->name('billing.invoice-konsumen.invoice-jpeg');
             });
 
             Route::prefix('nota-ppn-masukan')->group(function(){

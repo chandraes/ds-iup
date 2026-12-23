@@ -355,10 +355,7 @@ class KeranjangJual extends Model
                             "Rp. ".number_format($ppnKeluaran, 0, ',', '.')."\n\n".
                             "Terima kasih 🙏🙏🙏\n";
 
-
-
-                $group = GroupWa::where('untuk', $untukRekening)->first()->nama_group;
-                $dbKas->sendWa($group, $pesan);
+                GroupWa::notify($untukRekening, $pesan);
             }
 
             if ($stateTempoWa == 1) {
@@ -386,8 +383,6 @@ class KeranjangJual extends Model
                                  "Rp. ".number_format($dbKas->modalInvestorTerakhir(0), 0, ',', '.')."\n\n";
                  }
 
-
-
                  if ($invoice->konsumen_id) {
                     $checkInvoice = InvoiceJual::where('konsumen_id', $konsumen->id)
                                 ->where('lunas', 0)
@@ -405,7 +400,6 @@ class KeranjangJual extends Model
                         }
                     }
                  }
-
 
                 // if ($barang_ppn == 1) {
                 //     $rekening = Rekening::where('untuk', 'kas-besar-ppn')->first();
@@ -444,8 +438,7 @@ class KeranjangJual extends Model
                     $ppn_kas = $data['ppn'] > 0 ? 1 : 0;
                     $untukRekening = $ppn_kas == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
 
-                    $group = GroupWa::where('untuk', $untukRekening)->first()->nama_group;
-                    $dbKas->sendWa($group, $pesan);
+                    GroupWa::notify($untukRekening, $pesan);
             }
 
         } catch (\Throwable $th) {
@@ -494,7 +487,6 @@ class KeranjangJual extends Model
             'saldo' => $saldo + $ppn,
             'dipungut' => $dipungut
         ]);
-
 
         return true;
     }

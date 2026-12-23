@@ -216,7 +216,7 @@ class PengaturanController extends Controller
             'alamat' => 'required',
             'kode_pos' => 'required',
             'nama_direktur' => 'required',
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'logo' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($request->hasFile('logo')) {

@@ -337,8 +337,7 @@ class RekapPpn extends Model
             DB::commit();
 
             if ($waState == 1) {
-                $tujuan = GroupWa::where('untuk', 'kas-besar-ppn')->first()->nama_group;
-                $dbKasBesar->sendWa($tujuan, $pesan);
+                GroupWa::notify('kas-besar-ppn', $pesan);
             }
 
             return [

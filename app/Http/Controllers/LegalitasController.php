@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Legalitas\LegalitasDokumen;
 use App\Models\Legalitas\LegalitasKategori;
-use App\Services\StarSender;
+use Ds\Notification\Services\StarSender;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 
@@ -130,14 +130,7 @@ class LegalitasController extends Controller
         // baseurl + file
         $file = url($legalitas->file);
 
-        ini_set('post_max_size', '15M');
-        ini_set('upload_max_filesize', '15M');
-        // dd($file, $data);
-        $service = new StarSender($data['tujuan'], $data['pesan'], $file);
-
-        $res = $service->sendWaLama();
-
-        if ($res == 'true') {
+        if ((new StarSender($data['tujuan'], $data['pesan'], $file))->sendMedia()) {
             return redirect()->back()->with('success', 'Dokumen berhasil dikirim');
         } else {
             return redirect()->back()->with('error', 'Dokumen gagal dikirim ');

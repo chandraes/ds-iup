@@ -23,7 +23,6 @@ use App\Models\transaksi\InventarisInvoice;
 use App\Models\transaksi\InvoiceBelanja;
 use App\Models\transaksi\InvoiceJual;
 use App\Models\transaksi\KeranjangJual;
-use App\Services\StarSender;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -280,8 +279,6 @@ class BillingController extends Controller
 
 
 
-        $group = GroupWa::where('untuk', 'kas-besar-ppn')->first();
-
         $pesan =    "🔴🔴🔴🔴🔴🔴🔴🔴🔴\n".
                     "*FORM GAJI KARYAWAN*\n".
                     "🔴🔴🔴🔴🔴🔴🔴🔴🔴\n\n".
@@ -294,8 +291,8 @@ class BillingController extends Controller
                     "Total Modal Investor : \n".
                     "Rp. ".number_format($storeKasBesar->modal_investor_terakhir, 0, ',', '.')."\n\n".
                     "Terima kasih 🙏🙏🙏\n";
-        $send = new StarSender($group->nama_group, $pesan);
-        $res = $send->sendGroup();
+
+        GroupWa::notify('kas-besar-ppn', $pesan);
 
         return redirect()->route('billing.form-cost-operational')->with('success', 'Form Gaji Berhasil Dibuat');
     }
