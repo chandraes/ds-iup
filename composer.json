@@ -7,6 +7,7 @@
     "require": {
         "php": "^8.3",
         "barryvdh/laravel-dompdf": "^3.0",
+        "chandraes/ds-notification": "dev-main",
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^3.7",
         "laravel/framework": "^13.0",
@@ -58,13 +59,22 @@
     },
     "config": {
         "optimize-autoloader": true,
-        "preferred-install": "dist",
+        "preferred-install": {
+            "chandraes/*": "source",
+            "*": "dist"
+        },
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
         }
     },
+    "repositories": [{
+        "name": "ds-notification",
+        "type": "vcs",
+        "url": "https://github.com/chandraes/ds-notification.git",
+        "no-api": true
+    }],
     "minimum-stability": "stable",
     "prefer-stable": true
 }

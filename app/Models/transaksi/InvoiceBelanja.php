@@ -242,16 +242,14 @@ class InvoiceBelanja extends Model
                             "Terima kasih 🙏🙏🙏\n";
 
                 $groupName = $inv->kas_ppn == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
-                $group = GroupWa::where('untuk', $groupName)->first()->nama_group;
 
-                $kas->sendWa($group, $pesan);
+                GroupWa::notify($groupName, $pesan);
             }
 
             return [
                 'status' => 'success',
                 'message' => 'Berhasil membatalkan invoice'
             ];
-
 
         } catch (\Throwable $th) {
             //throw $th;
@@ -364,16 +362,12 @@ class InvoiceBelanja extends Model
                         "Rp. ".number_format($ppnKeluaran, 0, ',', '.')."\n\n".
                         "Terima kasih 🙏🙏🙏\n";
 
-            $group = GroupWa::where('untuk', $kasMana)->first()->nama_group;
-
-            $kas->sendWa($group, $pesan);
-
+            GroupWa::notify($kasMana, $pesan);
 
             return [
                 'status' => 'success',
                 'message' => 'Berhasil melunasi invoice!!'
             ];
-
 
         } catch (\Throwable $th) {
             //throw $th;
@@ -406,6 +400,5 @@ class InvoiceBelanja extends Model
 
         return true;
     }
-
 
 }

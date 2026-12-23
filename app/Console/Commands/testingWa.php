@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Services\StarSender;
+use Ds\Notification\Services\StarSender;
 use Illuminate\Console\Command;
 use Intervention\Image\ImageManager as Image;
 

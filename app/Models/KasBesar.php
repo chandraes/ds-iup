@@ -9,7 +9,6 @@ use App\Models\Legalitas\LegalitasDokumen;
 use App\Models\Rekap\BungaInvestor;
 use App\Models\transaksi\InvoiceBelanja;
 use App\Models\transaksi\InvoiceJual;
-use App\Services\StarSender;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
@@ -208,14 +207,10 @@ class KasBesar extends Model
             ];
         }
 
-
-        $tujuan = GroupWa::where('untuk', $kas)->first()->nama_group;
-
-        $this->sendWa($tujuan, $pesan);
+        GroupWa::notify($kas, $pesan);
 
         return $result;
     }
-
 
     public function withdraw($data)
     {
@@ -312,9 +307,7 @@ class KasBesar extends Model
                 ];
         }
 
-        $tujuan = GroupWa::where('untuk', $kas)->first()->nama_group;
-
-        $this->sendWa($tujuan, $pesan);
+        GroupWa::notify($kas, $pesan);
 
         return $result;
     }
@@ -371,8 +364,6 @@ class KasBesar extends Model
 
             DB::commit();
 
-            $group = GroupWa::where('untuk', $kas)->first();
-
             $pesan ="🔵🔵🔵🔵🔵🔵🔵🔵🔵\n".
                     "*Form Lain2 (Dana Masuk)*\n".
                     "🔵🔵🔵🔵🔵🔵🔵🔵🔵\n\n".
@@ -396,7 +387,7 @@ class KasBesar extends Model
             }
                     $pesan .= "Terima kasih 🙏🙏🙏\n";
 
-            $this->sendWa($group->nama_group, $pesan);
+            GroupWa::notify($kas, $pesan);
 
             return [
                 'status' => "success",
@@ -426,23 +417,6 @@ class KasBesar extends Model
         $store = $this->create($data);
 
         return $store;
-    }
-
-    public function sendWa($tujuan, $pesan)
-    {
-        $storeWa = PesanWa::create([
-            'pesan' => $pesan,
-            'tujuan' => $tujuan,
-            'status' => 0,
-        ]);
-
-        $send = new StarSender($tujuan, $pesan);
-        $res = $send->sendGroup();
-
-        if ($res == 'true') {
-            $storeWa->update(['status' => 1]);
-        }
-
     }
 
     public function generateMessage($isIn, $title, $kasPpn, $uraian, $nominal, $rekening, $additionalMessage = null)
@@ -641,11 +615,9 @@ class KasBesar extends Model
         }
         $groupName = $data['ppn_kas'] == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
 
-        $tujuan = GroupWa::where('untuk', $groupName)->first()->nama_group;
-
         foreach($pesan as $p)
         {
-            $this->sendWa($tujuan, $p);
+            GroupWa::notify($groupName, $p);
         }
 
         return $result;
@@ -669,7 +641,6 @@ class KasBesar extends Model
     // {
 
     //     $nominal = str_replace('.', '', $nominal);
-
 
     //     $persenInvestor = Investor::where('nama', 'investor')->first()->persentase;
     //     $persenPengelola = Investor::where('nama', 'pengelola')->first()->persentase;
@@ -779,8 +750,6 @@ class KasBesar extends Model
 
     //         DB::commit();
 
-
-
     //     } catch (\Throwable $th) {
 
     //         DB::rollback();
@@ -802,7 +771,6 @@ class KasBesar extends Model
     //         'status' => 'success',
     //         'message' => 'Berhasil menambahkan data',
     //     ];
-
 
     // }
 
@@ -865,9 +833,7 @@ class KasBesar extends Model
 
             DB::commit();
 
-            $tujuan = GroupWa::where('untuk', 'kas-besar-ppn')->first()->nama_group;
-
-            $this->sendWa($tujuan, $pesan);
+            GroupWa::notify('kas-besar-ppn', $pesan);
 
             return [
                 'status' => 'success',
@@ -1022,11 +988,11 @@ class KasBesar extends Model
             DB::commit();
 
             $groupName = $data['ppn_kas'] == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
-            $tujuan = GroupWa::where('untuk', $groupName)->first()->nama_group;
 
             foreach ($arrayPesan as $key => $value) {
                 // dd($value);
-                $this->sendWa($tujuan, $value);
+
+                GroupWa::notify($groupName, $value);
             }
 
             return [
@@ -1143,10 +1109,8 @@ class KasBesar extends Model
             
             $untuk = $data['kas_ppn'] == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
 
-            $tujuan = GroupWa::where('untuk', $untuk)->first()->nama_group;
-
             foreach ($pesan as $key => $value) {
-                $this->sendWa($tujuan, $value);
+                GroupWa::notify($untuk, $value);
             }
 
             return [

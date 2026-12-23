@@ -18,12 +18,10 @@ use App\Models\InvestorModal;
 use App\Models\KasBesar;
 use App\Models\KasKecil;
 use App\Models\KasKonsumen;
-use App\Models\PesanWa;
 use App\Models\Rekap\BungaInvestor;
 use App\Models\RekapGaji;
 use App\Models\transaksi\InvoiceBelanja;
 use App\Models\transaksi\InvoiceJual;
-use App\Services\StarSender;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -171,8 +169,6 @@ class RekapController extends Controller
 
         $store = $db->voidKasKecil($kas->id);
 
-        $group = GroupWa::where('untuk', 'kas-kecil')->first();
-
         $pesan =    "==========================\n".
                     "*Form Void Kas Kecil*\n".
                     "==========================\n\n".
@@ -187,16 +183,8 @@ class RekapController extends Controller
                     "Rp. ".number_format($store->saldo, 0, ',', '.')."\n\n".
                     "Terima kasih 🙏🙏🙏\n";
 
-        $send = new StarSender($group->nama_group, $pesan);
-        $res = $send->sendGroup();
 
-        $status = ($res == 'true') ? 1 : 0;
-
-        PesanWa::create([
-            'pesan' => $pesan,
-            'tujuan' => $group->nama_group,
-            'status' => $status,
-        ]);
+        GroupWa::notify('kas-kecil', $pesan);
 
         return redirect()->back()->with('success', 'Data berhasil di void');
     }

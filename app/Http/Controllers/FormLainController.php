@@ -7,9 +7,7 @@ use App\Models\Rekening;
 use App\Models\KasBesar;
 use App\Models\GroupWa;
 use App\Models\Pengaturan;
-use App\Models\PesanWa;
 use App\Models\PpnMasukan;
-use App\Services\StarSender;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -151,8 +149,6 @@ class FormLainController extends Controller
 
             $groupName = $data['ppn_kas'] == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
 
-            $group = GroupWa::where('untuk', $groupName)->first();
-
             $pesan ="🔴🔴🔴🔴🔴🔴🔴🔴🔴\n".
                     "*Form Lain2 (Dana Keluar)*\n".
                     "🔴🔴🔴🔴🔴🔴🔴🔴🔴\n\n".
@@ -166,19 +162,7 @@ class FormLainController extends Controller
                     $addPesan.
                     "Terima kasih 🙏🙏🙏\n";
 
-            $send = new StarSender($group->nama_group, $pesan);
-            $res = $send->sendGroup();
-
-            $storeWa = PesanWa::create([
-                'pesan' => $pesan,
-                'tujuan' => $group->nama_group,
-                'status' => 0,
-            ]);
-
-            if ($res == 'true') {
-                $storeWa->update(['status' => 1]);
-            }
-
+            GroupWa::notify($groupName, $pesan);
 
             return redirect()->route('billing')->with('success', 'Data Berhasil Ditambahkan');
         } catch (\Throwable $th) {

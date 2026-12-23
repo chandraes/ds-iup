@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0ccb8cba3ca686c8148c195f8ec6fce2",
+    "content-hash": "e874f393127e8e6d6172c2f5050dcd9d",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -219,6 +219,58 @@
             ],
             "time": "2026-09-06T14:11:38+00:00",
             "published-time": "2026-09-06T14:15:00+00:00"
+        },
+        {
+            "name": "chandraes/ds-notification",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chandraes/ds-notification.git",
+                "reference": "cd943090b59c8a0ea709518c666cd47fad36129c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chandraes/ds-notification/zipball/cd943090b59c8a0ea709518c666cd47fad36129c",
+                "reference": "cd943090b59c8a0ea709518c666cd47fad36129c",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.8",
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/database": "^12.0|^13.0",
+                "illuminate/http": "^12.0|^13.0",
+                "illuminate/queue": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Ds\\Notification\\NotificationServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Ds\\Notification\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Ds\\Notification\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Notifikasi grup WhatsApp (StarSender) dan Telegram dengan antrean untuk aplikasi DS Groups.",
+            "time": "2026-12-23T04:00:36+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -9485,7 +9537,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "chandraes/ds-notification": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

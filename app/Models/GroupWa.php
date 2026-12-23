@@ -2,31 +2,12 @@
 
 namespace App\Models;
 
-use App\Services\StarSender;
+use Ds\Notification\Models\NotificationGroup;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class GroupWa extends Model
+class GroupWa extends NotificationGroup
 {
     use HasFactory;
-    protected $guarded = ['id'];
-
-    public function sendWa($tujuan, $pesan)
-    {
-        $storeWa = PesanWa::create([
-            'pesan' => $pesan,
-            'tujuan' => $tujuan,
-            'status' => 0,
-        ]);
-
-        $send = new StarSender($tujuan, $pesan);
-        $res = $send->sendGroup();
-
-        if ($res == 'true') {
-            $storeWa->update(['status' => 1]);
-        }
-
-    }
 
     public function generateMessage($isIn, $title, $kasPpn, $uraian, $nominal, $rekening, $additionalMessage = null)
     {

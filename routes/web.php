@@ -150,9 +150,7 @@ Route::group(['middleware' => ['auth']], function() {
             Route::post('/holding', [App\Http\Controllers\PengaturanController::class, 'holding_store'])->name('pengaturan.holding.store');
 
             Route::get('/', [App\Http\Controllers\PengaturanController::class, 'index_view'])->name('pengaturan');
-            Route::get('/wa', [App\Http\Controllers\WaController::class, 'index'])->name('pengaturan.wa');
-            Route::get('/wa/get-wa-group', [App\Http\Controllers\WaController::class, 'get_group_wa'])->name('pengaturan.wa.get-group-wa');
-            Route::patch('/wa/{group_wa}/update', [App\Http\Controllers\WaController::class, 'update'])->name('pengaturan.wa.update');
+            // Grup notifikasi (pengaturan.wa*) dan histori pesan (pengaturan.histori*) disediakan package chandraes/ds-notification.
 
             Route::get('/akun', [App\Http\Controllers\PengaturanController::class, 'index'])->name('pengaturan.akun');
             Route::post('/akun/store', [App\Http\Controllers\PengaturanController::class, 'store'])->name('pengaturan.akun.store');
@@ -167,10 +165,6 @@ Route::group(['middleware' => ['auth']], function() {
                 Route::patch('/update/{batasan}', [App\Http\Controllers\PengaturanController::class, 'batasan_update'])->name('pengaturan.batasan.update');
             });
         });
-
-        Route::get('/histori-pesan', [App\Http\Controllers\HistoriController::class, 'index'])->name('histori-pesan');
-        Route::post('/histori-pesan/resend/{pesanWa}', [App\Http\Controllers\HistoriController::class, 'resend'])->name('histori.resend');
-        Route::delete('/histori-pesan/delete-sended', [App\Http\Controllers\HistoriController::class, 'delete_sended'])->name('histori.delete-sended');
         // END ROUTE PENGATURAN
     });
 

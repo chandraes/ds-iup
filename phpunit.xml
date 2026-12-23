@@ -20,6 +20,8 @@
         <env name="CACHE_DRIVER" value="array"/>
         <env name="DB_DATABASE" value="iup_sparepart_test" force="true"/>
         <env name="STARSENDER_KEY" value="" force="true"/>
+        <env name="TELEGRAM_BOT_TOKEN" value="" force="true"/>
+        <env name="NOTIFICATION_QUEUE_ENABLED" value="false" force="true"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

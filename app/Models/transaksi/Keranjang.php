@@ -214,9 +214,7 @@ class Keranjang extends Model
 
                 $groupName = $data['kas_ppn'] == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
 
-                $group = GroupWa::where('untuk', $groupName)->first()->nama_group;
-
-                $kas->sendWa($group, $pesan);
+                GroupWa::notify($groupName, $pesan);
             }
 
             if($data['tempo'] == 1 && $data['dp'] == 0)
@@ -264,18 +262,14 @@ class Keranjang extends Model
 
                 $groupName = $data['kas_ppn'] == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn';
 
-                $group = GroupWa::where('untuk', $groupName)->first()->nama_group;
-
-                $kas->sendWa($group, $pesan);
+                GroupWa::notify($groupName, $pesan);
             }
-
 
             return [
                 'status' => 'success',
                 'message' => 'Transaksi berhasil!',
                 // 'data' => $store,
             ];
-
 
         } catch (\Throwable $th) {
             //throw $th;

@@ -245,9 +245,7 @@ class InvoiceJual extends Model
                         "Rp. ".number_format($ppnKeluaran, 0, ',', '.')."\n\n".
                         "Terima kasih 🙏🙏🙏\n";
 
-            $group = GroupWa::where('untuk', $kasMana)->first()->nama_group;
-            //  dd($group);
-            $kas->sendWa($group, $pesan);
+            GroupWa::notify($kasMana, $pesan);
 
             return [
                 'status' => 'success',
@@ -274,7 +272,6 @@ class InvoiceJual extends Model
             'dipungut' => $inv->ppn_dipungut,
         ]);
 
-
         return true;
 
     }
@@ -284,7 +281,6 @@ class InvoiceJual extends Model
         $data = $this->find($id);
 
         $detail = $data->invoice_detail;
-
 
         if ($data->void == 1) {
             return [
@@ -343,7 +339,6 @@ class InvoiceJual extends Model
                 ]);
             }
 
-
             $data->update([
                 'void' => 1,
             ]);
@@ -362,16 +357,13 @@ class InvoiceJual extends Model
 
                 $pesan = $gw->generateMessage(0, 'Void Penjualan', $data->kas_ppn, $uraian, $nominal, $rek);
 
-                $group = $gw->where('untuk', $data->kas_ppn == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn')->first()->nama_group;
-
-                $gw->sendWa($group, $pesan);
+                GroupWa::notify($data->kas_ppn == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn', $pesan);
             }
 
             return [
                 'status' => 'success',
                 'message' => 'Berhasil void invoice!!'
             ];
-
 
         } catch (\Throwable $th) {
 
@@ -382,7 +374,6 @@ class InvoiceJual extends Model
                 'message' => 'Terjadi Kesalahan! '.$th->getMessage()
             ];
         }
-
 
     }
 
@@ -418,9 +409,7 @@ class InvoiceJual extends Model
 
         $pesan = $kas->generateMessage(0, 'Void Penjualan', $data->kas_ppn, $store->uraian, $store->nominal, $rek);
 
-        $group = GroupWa::where('untuk', $data->kas_ppn == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn')->first()->nama_group;
-
-        $kas->sendWa($group, $pesan);
+        GroupWa::notify($data->kas_ppn == 1 ? 'kas-besar-ppn' : 'kas-besar-non-ppn', $pesan);
 
         return true;
 

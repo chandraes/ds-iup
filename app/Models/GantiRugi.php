@@ -117,8 +117,7 @@ class GantiRugi extends Model
 
             $pesan .= $sisaSaldoKas . $totalModalInvestor . "Terima kasih 🙏🙏🙏\n";
 
-            $group = GroupWa::where('untuk', $untuk)->first()->nama_group;
-            $db->sendWa($group, $pesan);
+            GroupWa::notify($untuk, $pesan);
 
             if ($data['lunas'] == 0) {
 
@@ -133,7 +132,6 @@ class GantiRugi extends Model
                     'bank' => "-",
                     'modal_investor_terakhir' => $db->modalInvestorTerakhir($data['kas_ppn']),
                 ]);
-
 
                 $pesanKasBon = "🔴🔴🔴🔴🔴🔴🔴🔴🔴\n" .
                                 "*KASBON GANTI RUGI*\n" .
@@ -159,7 +157,7 @@ class GantiRugi extends Model
 
                 $pesanKasBon .= $sk . $tm . "Terima kasih 🙏🙏🙏\n";
 
-            $db->sendWa($group, $pesanKasBon);
+            GroupWa::notify($untuk, $pesanKasBon);
             }
 
             DB::commit();
@@ -235,7 +233,6 @@ class GantiRugi extends Model
                     'sisa' => $inv->sisa - $nominal,
                 ]);
 
-
             }
 
             $pesan = "🔵🔵🔵🔵🔵🔵🔵🔵🔵\n" .
@@ -262,8 +259,7 @@ class GantiRugi extends Model
 
                     $pesan .= $sisaSaldoKas . $totalModalInvestor . "Terima kasih 🙏🙏🙏\n";
 
-                    $group = GroupWa::where('untuk', $untuk)->first()->nama_group;
-                    $db->sendWa($group, $pesan);
+                    GroupWa::notify($untuk, $pesan);
 
             DB::commit();
         } catch (\Throwable $th) {

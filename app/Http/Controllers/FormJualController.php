@@ -8,10 +8,9 @@ use App\Models\db\Konsumen;
 use App\Models\db\Pajak;
 use App\Models\KasKonsumen;
 use App\Models\KonsumenTemp;
-use App\Models\PesanWa;
+use App\Models\GroupWa;
 use App\Models\transaksi\InvoiceJual;
 use App\Models\transaksi\KeranjangJual;
-use App\Services\StarSender;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
@@ -374,22 +373,8 @@ class FormJualController extends Controller
             //tambahkan warning jika ada tagihan sudah 7 hari sebelum jatuh tempo ( Nomor invoice, tanggal jatuh tempo, dan nilai tagihan)
             $pesan .= "Terima kasih 🙏🙏🙏";
 
-            $storePesan = PesanWa::create([
-                'pesan' => $pesan,
-                'tujuan' => $tujuan,
-                'status' => 0,
-            ]);
-
-            // $file = $pdfUrl;
-            $wa = new StarSender($tujuan, $pesan);
-
-            $send = $wa->sendGroup();
-
-            if ($send == 'true') {
-                $storePesan->update([
-                    'status' => 1,
-                ]);
-            }
+            // Nomor konsumen tetap lewat WhatsApp, bukan kanal grup.
+            (new GroupWa())->sendWa($tujuan, $pesan);
         }
 
         return view('billing.stok.invoice',

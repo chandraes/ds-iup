@@ -5,9 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\GroupWa;
 use App\Models\KasBesar;
 use App\Models\KasKecil;
-use App\Models\PesanWa;
 use App\Models\Rekening;
-use App\Services\StarSender;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -40,7 +38,6 @@ class FormKasKecilController extends Controller
 
 
 
-        $group = GroupWa::where('untuk', 'kas-besar-ppn')->first();
         $pesan =    "🔴🔴🔴🔴🔴🔴🔴🔴🔴\n".
                     "*Form Permintaan Kas Kecil*\n".
                     "🔴🔴🔴🔴🔴🔴🔴🔴🔴\n\n".
@@ -57,16 +54,8 @@ class FormKasKecilController extends Controller
                     "Rp. ".number_format($store->saldo, 0, ',', '.')."\n\n".
                     "Terima kasih 🙏🙏🙏\n";
 
-        $send = new StarSender($group->nama_group, $pesan);
-        $res = $send->sendGroup();
 
-        $status = ($res == 'true') ? 1 : 0;
-
-        PesanWa::create([
-            'pesan' => $pesan,
-            'tujuan' => $group->nama_group,
-            'status' => $status,
-        ]);
+        GroupWa::notify('kas-besar-ppn', $pesan);
 
         return redirect()->route('billing')->with('success', 'Data berhasil disimpan');
     }
@@ -111,8 +100,6 @@ class FormKasKecilController extends Controller
 
         DB::commit();
 
-        $group = GroupWa::where('untuk', 'kas-kecil')->first();
-
         if ($data['nama_rek'] == 'Cash') {
             $pesan =    "==========================\n".
                         "*Form Pengeluaran Kas Kecil*\n".
@@ -140,16 +127,8 @@ class FormKasKecilController extends Controller
                         "Terima kasih 🙏🙏🙏\n";
         }
 
-        $send = new StarSender($group->nama_group, $pesan);
-        $res = $send->sendGroup();
 
-        $status = ($res == 'true') ? 1 : 0;
-
-        PesanWa::create([
-            'pesan' => $pesan,
-            'tujuan' => $group->nama_group,
-            'status' => $status,
-        ]);
+        GroupWa::notify('kas-kecil', $pesan);
 
 
         return redirect()->route('billing')->with('success', 'Data berhasil disimpan');
