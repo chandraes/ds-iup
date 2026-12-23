@@ -101,7 +101,6 @@
                             </div>
                         </form>
                         @endif
-                        {{-- <a href="{{route('billing.invoice-konsumen.invoice-jpeg', ['invoice', $d->id])}}" class="btn btn-sm btn-primary">Invoice</a> --}}
                     </td>
                 </tr>
                 @endforeach
